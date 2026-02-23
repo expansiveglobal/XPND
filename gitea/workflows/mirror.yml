@@ -1,0 +1,14 @@
+name: Mirror to GitHub
+on: [push]
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
+      - name: Push to GitHub
+        run: |
+          git remote add github https://x-token:${{ secrets.GITHUB_MIRROR_TOKEN }}@github.com/YOUR_GITHUB_USERNAME/dolby-player.git
+          git push github --all --force
+          git push github --tags --force
